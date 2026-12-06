@@ -1,0 +1,37 @@
+# Dependências e artefatos locais
+node_modules
+.next
+out
+build
+dist
+
+# Versionamento e IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Logs e arquivos temporários
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Ambientes e segredos — nunca copiar para a imagem
+.env
+.env.*
+!.env.example
+
+# Documentação e arquivos de desenvolvimento
+README.md
+public/images/README.md
+scripts
+Dockerfile
+compose.yaml
+compose.yml
+docker-compose.yaml
+docker-compose.yml
+tsconfig.tsbuildinfo

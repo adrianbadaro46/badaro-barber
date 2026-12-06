@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    image: badaro-barber:dev
+    container_name: badaro-barber-dev
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      # Ajuda no hot reload quando o projeto está em volume bind (WSL/Windows).
+      WATCHPACK_POLLING: "true"
+    command: sh -c "npm install --no-audit --no-fund && npm run dev -- -H 0.0.0.0"
+    volumes:
+      - .:/app
+      # Volumes nomeados evitam conflito entre o host e o container e mantêm
+      # node_modules/cache consistentes entre reinícios.
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+    restart: unless-stopped
+
+volumes:
+  node_modules:
+  next_cache:
